@@ -1,0 +1,116 @@
+:root {
+    --bg-dark: #000000;
+    --card-glass: rgba(15, 15, 15, 0.8);
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-dim: #94a3b8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+}
+
+.glass-card {
+    background: var(--card-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.logo-container { margin-bottom: 2rem; }
+.auth-logo { width: 200px; height: auto; filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3)); }
+
+.auth-header h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.auth-header p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 2.5rem; }
+
+/* --- CAMPOS DE ENTRADA CORRIGIDOS --- */
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.input-group i {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4b5563; /* Cor neutra inicial */
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1.1rem 1rem 1.1rem 3.5rem; /* Espaço para o ícone à esquerda */
+    background: #080808;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+}
+
+.input-group input:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+.input-group input:focus {
+    background: #0c0c0c;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* O ícone brilha quando o input ganha foco */
+.input-group input:focus ~ i {
+    color: var(--primary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* --- BOTÃO --- */
+.btn-login {
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-login:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+}
+
+.auth-footer { margin-top: 2rem; font-size: 0.85rem; color: var(--text-dim); }
+.auth-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }

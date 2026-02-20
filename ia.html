@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/ia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Finance IA | Inteligência Pessoal</title>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">FINANCE.<span>AI</span></div>
+            <div class="ai-status">
+                <div class="pulse"></div> IA Monitorando
+            </div>
+        </nav>
+
+        <main class="content">
+            <header>
+                <h1>Análise de Gastos</h1>
+                <p id="ai-greeting">Analisando seus padrões de consumo...</p>
+            </header>
+
+            <section class="top-cards">
+                <div class="card glass">
+                    <h3>Total Gasto</h3>
+                    <h2 id="total-display">R$ 0,00</h2>
+                </div>
+                <div class="card ai-insight" id="ai-box">
+                    <h3>Insight da IA</h3>
+                    <p id="ai-message">Adicione gastos para eu começar a aprender seu comportamento.</p>
+                </div>
+            </section>
+
+            <section class="form-area glass">
+                <form id="expense-form">
+                    <input type="text" id="desc" placeholder="Ex: Almoço, Netflix..." required>
+                    <input type="number" id="val" placeholder="Valor (R$)" required>
+                    <select id="cat">
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Fixos">Custos Fixos</option>
+                    </select>
+                    <button type="submit">Registrar e Treinar IA</button>
+                    <button type="submit">Registrar e Treinar IA</button>
+                        <button type="button" onclick="exportarPDF()" style="background: #10b981; margin-left: 10px;">
+                            <i class="fas fa-file-pdf"></i> Gerar Relatório PDF
+</button>
+                </form>
+            </section>
+
+            <table class="glass">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="ia.js"></script>
+</body>
+</html>

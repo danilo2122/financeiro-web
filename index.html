@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceiroWeb | Gestão ERP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <div class="container-master">
+        <aside class="sidebar">
+            <div class="brand-area">
+                <img src="2.png" alt="FinanceiroWeb" class="main-logo">
+            </div>  
+            
+            <nav class="nav-menu">
+                <div class="nav-section">PRINCIPAL</div>
+                <a href="index.html" class="nav-item active"><i     class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="#" class="nav-item"><i class="fas fa-exchange-alt"></i> <span>Movimentações</span></a>
+                
+                <a href="contas.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> <span>Contas a Pagar</span></a>
+                
+                <div class="nav-section">ESTRATÉGIA</div>
+                <a href="#" class="nav-item"><i class="fas fa-chart-line"></i> <span>Fluxo de Caixa</span></a>
+                <a href="planos.html" class="nav-item"><i class="fas fa-bullseye"></i> <span>Metas e Planos</span></a>
+                <a href="ia.html" class="nav-item"><i class="fas fa-robot"></i> <span>IA de Crédito</span></a>
+
+                <div class="nav-section">SISTEMA</div>
+                <a href="/auth/logout" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></a>
+            </nav>
+        </aside>
+
+        <main class="content-wrapper">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Resumo Financeiro</h1>
+                    <p>Bem-vindo ao seu controle total, <strong id="user-name">Usuário</strong></p>
+                </div>
+                <div class="header-right">
+                    <a href="login.html" class="user-profile-circle">
+                        <img src="img/avatar.png" onerror="this.src='https://ui-avatars.com/api/?name=FW&background=111&color=fff'">
+                    </a>
+                </div>
+            </header>
+
+            <section class="registration-area fade-in-sutil">
+                <form action="/expenses/add" method="POST" class="registration-card">
+                    <div class="input-group">
+                        <label>Descrição</label>
+                        <input type="text" name="description" placeholder="Ex: Internet Mensal" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Valor</label>
+                        <input type="number" step="0.01" name="amount" placeholder="R$ 0,00" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Categoria</label>
+                        <select name="category">
+                            <option value="Assinaturas">Assinaturas</option>
+                            <option value="Moradia">Moradia</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-save">Registrar</button>
+                </form>
+            </section>
+
+            <section class="horizontal-grid">
+                <div class="mini-card-subscription fade-in-sutil">
+                    <img src="5.png" alt="Netflix">
+                    <div class="sub-info">
+                        <strong>Netflix</strong>
+                        <p>Assinatura Mensal</p>
+                    </div>
+                    <span class="price">R$ 55,90</span>
+                </div>
+                <div class="mini-card-subscription fade-in-sutil">
+                    <img src="academia.png" alt="Academia">
+                    <div class="sub-info">
+                        <strong>Academia</strong>
+                        <p>Plano Black</p>
+                    </div>
+                    <span class="price">R$ 119,00</span>
+                </div>
+            </section>
+
+            <section class="main-grid">
+                <div class="card col-2 fade-in-sutil">
+                    <div class="card-header">
+                        <h3>Gerenciamento de Gastos</h3>
+                    </div>
+                    <table class="erp-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status-badge pago">PAGO</span></td>
+                                <td>Internet Fibra</td>
+                                <td>Tecnologia</td>
+                                <td><strong>R$ 99,90</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card fade-in-sutil">
+                    <h3>Planos Futuros</h3>
+                    <img src="4.jpg" alt="Viagem" class="goal-img-large">
+                    <h4>Viagem Europa 2027</h4>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar-fill" style="width: 65%;"></div>
+                    </div>
+                    <p class="progress-text">R$ 9.750,00 de R$ 15.000,00 (65%)</p>
+                </div>
+
+                <div class="card fade-in-sutil ai-card">
+                    <h3>IA Financeira</h3>
+                    <p>"Seu custo fixo aumentou 5%. Recomendo revisar a categoria 'Lazer'."</p>
+                    <button class="btn-outline" onclick="location.href='ia.html'">Análise Detalhada</button>
+                </div>
+            </section>
+
+            <footer class="erp-footer">
+                <p>&copy; 2026 FinanceiroWeb - Sistema de Gestão Profissional</p>
+                <div class="footer-links">
+                    <a href="#">Privacidade</a>
+                    <a href="/auth/logout">Sair</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+<script>
+    
+   o
+    fetch('/api/user-info')
+        .then(response => response.json())
+        .then(data => {
+            if (data.name) {
+         
+                const nameDisplay = document.getElementById('user-name');
+                if (nameDisplay) nameDisplay.innerText = data.name;
+            }
+        })
+        .catch(err => console.error("Erro ao carregar dados do usuário:", err));
+</script>
+<script>
+    // Executa assim que o DOM estiver pronto
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch('/api/user-info')
+            .then(response => {
+                if (!response.ok) throw new Error('Não logado');
+                return response.json();
+            })
+            .then(data => {
+                if (data.name) {
+                    // 1. Atualiza o nome na saudação do Header
+                    const nameDisplay = document.getElementById('user-name');
+                    if (nameDisplay) {
+                        nameDisplay.innerText = data.name;
+                    }
+
+                    // 2. Opcional: Personaliza o avatar com a inicial do nome
+                    const avatarImg = document.querySelector('.user-profile-circle img');
+                    if (avatarImg) {
+                        avatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name)}&background=111&color=fff`;
+                    }
+                }
+            })
+            .catch(err => {
+                console.warn("Sessão expirada ou usuário não logado.");
+                // Se quiser proteger a página, pode redirecionar se não houver sessão:
+                // window.location.href = 'login.html';
+            });
+    });
+</script>
+
+</body>
+</html>

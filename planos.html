@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas e Sonhos | FinanceiroWeb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css"> <link rel="stylesheet" href="css/planos.css">
+</head>
+<body>
+    <div class="container-master">
+        <aside class="sidebar">
+            <div class="brand-area"><img src="2.png" alt="Logo" class="main-logo"></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="contas.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> <span>Contas</span></a>
+                <a href="planos.html" class="nav-item active"><i class="fas fa-bullseye"></i> <span>Metas e Planos</span></a>
+                <a href="/auth/logout" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></a>
+            </nav>
+        </aside>
+
+        <main class="content-wrapper">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>🎯 Planejamento de Sonhos</h1>
+                    <p>Transforme suas economias em conquistas.</p>
+                </div>
+            </header>
+
+            <section class="main-grid">
+                <div class="card fade-in-sutil">
+                    <h3>1️⃣ Criar Nova Meta</h3>
+                    <form id="meta-form" class="registration-card">
+                        <div class="input-group">
+                            <label>Nome da Meta</label>
+                            <input type="text" id="meta-name" placeholder="Ex: Comprar PC Gamer" required>
+                        </div>
+                        <div class="grid-inputs">
+                            <div class="input-group">
+                                <label>Valor Total (R$)</label>
+                                <input type="number" id="meta-total" step="0.01" placeholder="5000.00" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Já Guardado (R$)</label>
+                                <input type="number" id="meta-saved" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="grid-inputs">
+                            <div class="input-group">
+                                <label>Data Limite</label>
+                                <input type="date" id="meta-deadline" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Prioridade</label>
+                                <select id="meta-priority">
+                                    <option value="Alta">Alta 🔥</option>
+                                    <option value="Media">Média ⚡</option>
+                                    <option value="Baixa">Baixa 🌱</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-save">Lançar Meta</button>
+                    </form>
+                </div>
+
+                <div class="card ai-card fade-in-sutil" id="simulator-card">
+                    <h3>💡 Simulador Inteligente</h3>
+                    <div id="sim-result">
+                        <p>Preencha os dados ao lado para ver a mágica acontecer.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="goals-container" id="goals-list">
+                </section>
+        </main>
+    </div>
+
+    <script src="js/metas.js"></script>
+</body>
+</html>

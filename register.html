@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css"> 
+    <title>Criar Conta | Financeiro Web</title>
+</head>
+<body>
+    <div class="main-auth">
+        <div class="glass-card">
+            <div class="logo-container">
+                <img src="2.png" alt="Financeiro Web" class="auth-logo">
+            </div>
+
+            <div class="auth-header">
+                <h2>Crie sua conta</h2>
+                <p>Comece a gerenciar seu capital de forma sutil.</p>
+            </div>
+
+            <form id="registerForm" class="login-form">
+                <div class="input-group">
+                    <input type="text" name="name" id="name" placeholder="Seu nome completo" required>
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" name="email" id="email" placeholder="Seu melhor e-mail" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" id="password" placeholder="Crie uma senha forte" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Finalizar Cadastro</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Já possui uma conta? <a href="login.html">Fazer Login</a></p>
+            </div>
+        </div>
+    </div>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await fetch('/auth/register', { // Caminho relativo
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Conta criada com sucesso!");
+            window.location.href = '/login.html';
+        } else {
+            alert("Erro: " + (result.error || "Falha no registro"));
+        }
+    } catch (error) {
+        console.error("Erro:", error);
+        alert("Erro técnico na conexão.");
+    }
+});
+</script>
+</body>
+</html>

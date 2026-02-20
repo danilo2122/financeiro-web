@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css">
+    <title>Acesso | Financeiro Web</title>
+</head>
+<body>
+    <div class="main-auth">
+        <div class="glass-card">
+            <div class="logo-container">
+                <img src="2.png" alt="Financeiro Web" class="auth-logo">
+            </div>
+
+            <div class="auth-header">
+                <h2>Bem-vindo ao Futuro</h2>
+                <p>Gerencie seus gastos com precisão de ERP.</p>
+            </div>
+
+            <form action="/auth/login" method="POST" class="login-form">
+                
+                <div class="input-group">
+                    <input type="email" name="email" id="email" placeholder="Seu e-mail" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" id="password" placeholder="Sua senha" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Entrar no Painel</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Ainda não tem acesso? <a href="register.html">Criar conta gratuita</a></p>
+            </div>
+        </div>
+    </div>
+<script>
+document.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const data = {
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+    };
+
+    try {
+        const response = await fetch('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            // Se o login der certo, vai para o Dashboard
+            window.location.href = '/index.html'; 
+        } else {
+            alert(result.error || "E-mail ou senha incorretos.");
+        }
+    } catch (error) {
+        alert("Erro ao conectar com o servidor.");
+    }
+});
+</script>
+</body>
+</html>
